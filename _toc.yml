@@ -110,6 +110,7 @@ parts:
         sections:
           - file: gpps/Class26_GPP
           - file: gpps/Class26_GPP_Solutions
+      - file: class/Project3_ECGDataAnalysis
   - caption: Appendix
     chapters:
       - file: appendix/Syllabus
