@@ -1,6 +1,6 @@
 # EK125 Project 3: ECG Data Analysis (Fall 2026)
 
-**Complete in groups of three. Due Tuesday, December 8, 11:59 PM.**
+**Complete in groups of three. Due Wednesday, December 9, 11:59 PM.**
 
 ---
 
