@@ -1,0 +1,1101 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>EK125 Project 3: ECG Data Analysis (Fall 2026) &#8212; EK125</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'class/Project3_ECGDataAnalysis';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Course Syllabus" href="../appendix/Syllabus.html" />
+    <link rel="prev" title="Class 26 GPP Solutions: User Functions and Modular Programming in MATLAB" href="../gpps/Class26_GPP_Solutions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">EK125</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to EK125
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/Fall2026Schedule.html">Fall 2026 Class Schedule</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python in Colab</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class1.html">Class 1: Introduction to Interactive Programming Using Google Colab</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class1_GPP.html">Class 1 GPP: Constants, Variables, Types, and Assignments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class1_GPP_Solutions.html">Class 1 GPP Solutions: Constants, Variables, Types, and Assignments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homework/HW1.html">Homework 1: Variables, Types, and Assignments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class2.html">Class 2: Sequences, Strings, and Lists in Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class2_GPP.html">Class 2 GPP: Working with Sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class2_GPP_Solutions.html">Class 2 GPP Solutions: Working with Sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../homework/HW2.html">Homework 2: Strings and Lists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class3.html">Class 3: Booleans and Basic Logic</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class3_GPP.html">Class 3 GPP: Boolean Logic Practice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class3_GPP_Solutions.html">Class 3 GPP Solutions: Boolean Logic Practice</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class4.html">Class 4: Coding Basics Wrap-up and Selection Statements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class4_GPP.html">Class 4 GPP: Coding Basics Wrap-up and Selection Statements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class4_GPP_Solutions.html">Class 4 GPP Solutions: Coding Basics Wrap-up and Selection Statements</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW3.html">Homework 3: Boolean Logic, Sequences, and Selection Statements</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class5.html">Class 5: Importing Modules and Basic Loops</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class5_GPP.html">Class 5 GPP: <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">while</span></code> loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class5_GPP_Solutions.html">Class 5 GPP Solutions: <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">while</span></code> loops</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class6.html">Class 6: Nested Loops</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class6_GPP.html">Class 6 GPP: Nested <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class6_GPP_Solutions.html">Class 6 GPP Solutions: Nested <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW4.html">Homework 4: Loops and Randomness</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class7.html">Class 7: Advanced Iteration and Nested Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class7_GPP.html">Class 7 GPP: Advanced Iteration and Nested Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class7_GPP_Solutions.html">Class 7 GPP Solutions: Advanced Iteration and Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../gpps/Exam1_Review.html">EK125 Exam 1 - Top 30 GPP Problems for Paper Practice</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python in an IDE</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class9.html">Class 9: From Colab Notebooks to Running Python Locally</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class9_GPP.html">Class 9 GPP: Getting Comfortable with PyCharm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class9_GPP_Solutions.html">Class 9 GPP Solutions: Getting Comfortable with PyCharm</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class10.html">Class 10: Mastering Slicing in Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class10_GPP.html">Class 10 GPP: Mastering Slicing in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class10_GPP_Solutions.html">Class 10 GPP Solutions: Mastering Slicing in Python</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW5.html">Homework 5: Advanced Iteration, Nested Structures, and Slicing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class11.html">Class 11: Digging into arrays with NumPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class11_GPP.html">Class 11 GPP: Working with Arrays in NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class11_GPP_Solutions.html">Class 11 GPP Solutions: Working with Arrays in NumPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class12.html">Class 12: Dictionaries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class12_GPP.html">Class 12 GPP: Python Dictionaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class12_GPP_Solutions.html">Class 12 GPP Solutions: Python Dictionaries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW6.html">Homework 6: NumPy and Dictionaries</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class13.html">Class 13: User-Defined Functions, Arguments, and Scope</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class13_GPP.html">Class 13 GPP: User-Defined Functions, Scope, and Copying</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class13_GPP_Solutions.html">Class 13 GPP Solutions: User-Defined Functions, Scope, and Copying</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class14.html">Class 14: Scripts, File I/O, and the Local File Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class14_GPP.html">Class 14 GPP: Scripts, Comments, and Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class14_GPP_Solutions.html">Class 14 GPP Solutions: Scripts, Comments, and Documentation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW7.html">Homework 7: Modular Functions and File I/O</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Team Project: Fitness Tracker</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="FitnessTrackerProject.html">EK125 Team Project: Fitness Tracker Analyzer</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class15.html">Class 15: Collaborating with Others — Problem Definition and Initial Decisions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class15_TeamActivity.html">Class 15: Team Activity — Define the Problem and Write the Contract</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class16.html">Class 16: Stub Building</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class16_TeamActivity.html">Class 16: Team Activity — Build a Running Skeleton</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class17.html">Class 17: Writing Real Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class17_TeamActivity.html">Class 17: Team Activity — Replace Your Stub with Real Code</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class18.html">Class 18: Integrating It All Together</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class18_TeamActivity.html">Class 18: Team Activity — Integrate, One Piece at a Time</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class19.html">Class 19: Debugging and Reflection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class19_TeamActivity.html">Class 19: Team Activity — Bug Hunt and Retrospective</a></li>
+
+
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class21.html">Class 21: Visualizing Data and Plotting in Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class21_GPP.html">Class 21 GPP: Visualizing Data and Plotting in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class21_GPP_Solutions.html">Class 21 GPP Solutions: Visualizing Data and Plotting in Python</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../homework/HW8.html">Homework 8: Plotting in Python and MATLAB, Vectors and Matrices</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">MATLAB</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class22.html">Class 22: From Python to MATLAB: Syntax and Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class22_GPP.html">Class 22 GPP: Explore Data with MATLAB Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class22_GPP_Solutions.html">Class 22 GPP Solutions: Explore Data with MATLAB Plots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class23.html">Class 23: Creating Vectors and Matrices in MATLAB</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class23_GPP.html">Class 23 GPP: Make and Manipulate Matrices</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class24.html">Class 24: Vector and Matrix Operations in MATLAB</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class24_GPP.html">Class 24 GPP: Calculations with Vectors and Matrices</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class25.html">Class 25: MATLAB Scripts, Documentation, and File I/O</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class25_GPP.html">Class 25 GPP: MATLAB Scripts, Documentation, and File I/O</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class25_GPP_Solutions.html">Class 25 GPP Solutions: MATLAB Scripts, Documentation, and File I/O</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Class26.html">Class 26: User Functions and Modular Programming in MATLAB</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class26_GPP.html">Class 26 GPP: User Functions and Modular Programming in MATLAB</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gpps/Class26_GPP_Solutions.html">Class 26 GPP Solutions: User Functions and Modular Programming in MATLAB</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">EK125 Project 3: ECG Data Analysis (Fall 2026)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendix/Syllabus.html">Course Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/WeeklyRhythm.html">Weekly Rhythm of EK125</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/SubmittingAssignments.html">Instructions to receive and submit assignments</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/class/Project3_ECGDataAnalysis.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>EK125 Project 3: ECG Data Analysis (Fall 2026)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">Before You Start</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-two-toolboxes">1. Install Two Toolboxes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-data">2. Download the Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learn-matlab-s-for-and-if-syntax">3. Learn MATLAB’s <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">if</span></code> Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#know-where-local-functions-go">4. Know Where Local Functions Go</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-functions">Required Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-for-every-function">Rules for Every Function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-each-function-must-do">What Each Function Must Do</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-test-section">Required Test Section</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-project-8-steps">The Project: 8 Steps</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-data">Step 1: Load the Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-plot-the-raw-signals">Step 2: Plot the Raw Signals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-try-findpeaks-with-default-settings">Step 3: Try findpeaks with Default Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-detect-only-the-r-peaks">Step 4: Detect Only the R Peaks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-overlay-every-heartbeat">Step 5: Overlay Every Heartbeat</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-heart-rate-histograms-and-box-chart">Step 6: Heart Rate Histograms and Box Chart</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-save-your-results">Step 7: Save Your Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-two-sample-t-tests">Step 8: Two-Sample T-Tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bonus-5-points-how-fast-are-the-r-and-t-waves">Bonus (+5 points): How Fast Are the R and T Waves?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submission-and-grading">Submission and Grading</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grading-checklist-100-points">Grading Checklist (100 points)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#team-roles">Team Roles</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-workflow">Suggested Workflow</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ek125-project-3-ecg-data-analysis-fall-2026">
+<h1>EK125 Project 3: ECG Data Analysis (Fall 2026)<a class="headerlink" href="#ek125-project-3-ecg-data-analysis-fall-2026" title="Link to this heading">#</a></h1>
+<p><strong>Complete in groups of three. Due Wednesday, December 9, 11:59 PM.</strong></p>
+<hr class="docutils" />
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>One of the great things about learning to code is being able to use your new skills to solve real-world problems. In this project you will process electrocardiogram (ECG) data taken from an actual person (Christine Mulvey!). An ECG measures the electrical signal generated by the heart’s cells during each cardiac cycle.</p>
+<p>These data were recorded with a three-lead ECG system under three conditions: resting, after exercise, and during box breathing. The goal of the experiment was to see how each condition changes the subject’s heart rate variability (HRV). Isn’t heart rate just one number? Not quite. Heart rate changes subtly from beat to beat, and we can measure that by finding the time interval between each pair of heartbeats.</p>
+<p>What you should expect to see in each cardiac cycle:</p>
+<ul class="simple">
+<li><p><strong>P wave</strong>: atrial depolarization.</p></li>
+<li><p><strong>QRS complex</strong>: ventricular depolarization (atrial repolarization is hidden inside it). The tall, sharp R peak is the feature you will detect.</p></li>
+<li><p><strong>T wave</strong>: ventricular repolarization.</p></li>
+</ul>
+<p>This project pulls together everything from the MATLAB unit: vectors and matrices, element-wise operations, logical indexing, scripts and file I/O, plotting, and user-defined functions. You will build it as one script that calls functions your team writes.</p>
+</section>
+<hr class="docutils" />
+<section id="before-you-start">
+<h2>Before You Start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
+<p>Do these four things in your first lab session, before writing any project code.</p>
+<section id="install-two-toolboxes">
+<h3>1. Install Two Toolboxes<a class="headerlink" href="#install-two-toolboxes" title="Link to this heading">#</a></h3>
+<p>This project uses three functions that are not part of base MATLAB:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Function</p></th>
+<th class="head text-center"><p>What it does</p></th>
+<th class="head text-center"><p>Toolbox</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">findpeaks</span></code></p></td>
+<td class="text-center"><p>Finds peaks (local maxima) in a signal</p></td>
+<td class="text-center"><p>Signal Processing Toolbox</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">boxchart</span></code></p></td>
+<td class="text-center"><p>Draws box plots comparing groups</p></td>
+<td class="text-center"><p>Statistics and Machine Learning Toolbox</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">ttest2</span></code></p></td>
+<td class="text-center"><p>Runs a two-sample t-test</p></td>
+<td class="text-center"><p>Statistics and Machine Learning Toolbox</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To install: Home tab → Add-Ons → Get Add-Ons → search for the toolbox → Install. The BU license covers both. To check what you already have, type <code class="docutils literal notranslate"><span class="pre">ver</span></code> in the Command Window. Do not wait until the night before the deadline!</p>
+</section>
+<section id="download-the-data">
+<h3>2. Download the Data<a class="headerlink" href="#download-the-data" title="Link to this heading">#</a></h3>
+<p>Download <code class="docutils literal notranslate"><span class="pre">Resting.mat</span></code>, <code class="docutils literal notranslate"><span class="pre">Exercise.mat</span></code>, and <code class="docutils literal notranslate"><span class="pre">BoxBreathing.mat</span></code> below and put them in the same folder as your script. Your script must run with the data files there and nowhere else.</p>
+<p>Download: <a class="reference download internal" download="" href="../_downloads/6e427818ffef475e73c3c925f7faf507/Resting.mat"><span class="xref download myst">Resting.mat</span></a>, <a class="reference download internal" download="" href="../_downloads/ab333ea230b5c6faf3012c22e2d81457/Exercise.mat"><span class="xref download myst">Exercise.mat</span></a>, and <a class="reference download internal" download="" href="../_downloads/bf1b1ee433d22ed20614b91677f6f208/BoxBreathing.mat"><span class="xref download myst">BoxBreathing.mat</span></a></p>
+</section>
+<section id="learn-matlab-s-for-and-if-syntax">
+<h3>3. Learn MATLAB’s <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">if</span></code> Syntax<a class="headerlink" href="#learn-matlab-s-for-and-if-syntax" title="Link to this heading">#</a></h3>
+<p>You already know loops and conditionals from Python. MATLAB uses the same logic with different punctuation: no colons, no required indentation, and every block ends with <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p>
+<p>Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"is even"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"is five"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"is odd"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>MATLAB:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">5</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">'%d is even\n'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+<span class="w">    </span><span class="k">elseif</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">        </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">'%d is five\n'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">'%d is odd\n'</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>Key differences:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">k</span> <span class="pre">=</span> <span class="pre">1:5</span></code> loops over 1, 2, 3, 4, 5. The last value is included, unlike Python’s <code class="docutils literal notranslate"><span class="pre">range</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">elseif</span></code> is one word (Python uses <code class="docutils literal notranslate"><span class="pre">elif</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">%</span></code> is a comment, so the remainder function is <code class="docutils literal notranslate"><span class="pre">mod(k,</span> <span class="pre">2)</span></code>, not <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">%</span> <span class="pre">2</span></code>.</p></li>
+<li><p>Indent anyway. MATLAB doesn’t require it, but graders do.</p></li>
+<li><p>Course style rules still apply in MATLAB: no <code class="docutils literal notranslate"><span class="pre">break</span></code>, no <code class="docutils literal notranslate"><span class="pre">continue</span></code>, no global variables.</p></li>
+</ul>
+</section>
+<section id="know-where-local-functions-go">
+<h3>4. Know Where Local Functions Go<a class="headerlink" href="#know-where-local-functions-go" title="Link to this heading">#</a></h3>
+<p>You will write your functions as local functions inside your one script file. MATLAB has one firm rule: all local functions must go at the very end of the script, after all the script code.</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="c">%% Step 1: Load data</span>
+<span class="p">[</span><span class="n">restTime</span><span class="p">,</span><span class="w"> </span><span class="n">restECG</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">loadECG</span><span class="p">(</span><span class="s">'Resting.mat'</span><span class="p">);</span>
+
+<span class="c">%% ... the rest of your script code ...</span>
+
+<span class="c">%% ================= LOCAL FUNCTIONS =================</span>
+<span class="k">function</span><span class="w"> </span><span class="p">[</span>time, ecg<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">loadECG</span><span class="p">(</span>filename<span class="p">)</span>
+<span class="w">    </span><span class="c">% body goes here</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>If you put a function in the middle of the script, MATLAB will give an error. Every function needs its own <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="required-functions">
+<h2>Required Functions<a class="headerlink" href="#required-functions" title="Link to this heading">#</a></h2>
+<p>Your script must define and use exactly these four local functions, with these names, inputs, and outputs. Agreeing on these signatures first is what lets your team work in parallel: anyone can write code that calls a function before the function itself is finished.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Function signature</p></th>
+<th class="head text-center"><p>Inputs</p></th>
+<th class="head text-center"><p>Output</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">[time,</span> <span class="pre">ecg]</span> <span class="pre">=</span> <span class="pre">loadECG(filename)</span></code></p></td>
+<td class="text-center"><p>Name of a <code class="docutils literal notranslate"><span class="pre">.mat</span></code> data file</p></td>
+<td class="text-center"><p>Time vector (s) and ECG vector (mV), both columns</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">locs</span> <span class="pre">=</span> <span class="pre">detectRPeaks(ecg,</span> <span class="pre">fs,</span> <span class="pre">minHeight)</span></code></p></td>
+<td class="text-center"><p>ECG vector, sampling rate (samples/s), minimum peak height (mV)</p></td>
+<td class="text-center"><p>Indices of the R peaks</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">bpm</span> <span class="pre">=</span> <span class="pre">computeHeartRate(peakTimes)</span></code></p></td>
+<td class="text-center"><p>Times of the R peaks (s)</p></td>
+<td class="text-center"><p>Heart rate for each beat-to-beat interval (beats/min)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">beats</span> <span class="pre">=</span> <span class="pre">extractBeats(ecg,</span> <span class="pre">locs,</span> <span class="pre">halfWidth)</span></code></p></td>
+<td class="text-center"><p>ECG vector, R-peak indices, number of samples to keep on each side of a peak</p></td>
+<td class="text-center"><p>Matrix with one heartbeat per row</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="rules-for-every-function">
+<h3>Rules for Every Function<a class="headerlink" href="#rules-for-every-function" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Starts with a help comment block: a one-line summary, then a description of each input and output (as in the Class 26 reading).</p></li>
+<li><p>Assigns a value to every output.</p></li>
+<li><p>Does one job. No plotting and no printing inside these four functions. The script does the plotting and printing.</p></li>
+<li><p>Uses only its inputs. No global variables, and no variables borrowed from the script.</p></li>
+</ul>
+</section>
+<section id="what-each-function-must-do">
+<h3>What Each Function Must Do<a class="headerlink" href="#what-each-function-must-do" title="Link to this heading">#</a></h3>
+<p><strong><code class="docutils literal notranslate"><span class="pre">loadECG(filename)</span></code></strong></p>
+<ul class="simple">
+<li><p>If the file does not exist, stop with <code class="docutils literal notranslate"><span class="pre">error('File</span> <span class="pre">not</span> <span class="pre">found:</span> <span class="pre">%s',</span> <span class="pre">filename)</span></code>. (Use <code class="docutils literal notranslate"><span class="pre">isfile</span></code>.)</p></li>
+<li><p>Load the file into a variable with <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">=</span> <span class="pre">load(filename);</span></code>. The ECG data are stored in a field called <code class="docutils literal notranslate"><span class="pre">b1</span></code>, so the full array is <code class="docutils literal notranslate"><span class="pre">data.b1</span></code>. (A field works like a key in a Python dictionary.)</p></li>
+<li><p>Return column 1 of <code class="docutils literal notranslate"><span class="pre">data.b1</span></code> as <code class="docutils literal notranslate"><span class="pre">time</span></code> and column 2 as <code class="docutils literal notranslate"><span class="pre">ecg</span></code>. Ignore column 3.</p></li>
+<li><p>Loading into <code class="docutils literal notranslate"><span class="pre">data</span></code> this way also prevents a classic bug: calling plain <code class="docutils literal notranslate"><span class="pre">load</span></code> three times would overwrite <code class="docutils literal notranslate"><span class="pre">b1</span></code> each time.</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">detectRPeaks(ecg,</span> <span class="pre">fs,</span> <span class="pre">minHeight)</span></code></strong></p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">findpeaks</span></code> with two parameters: <code class="docutils literal notranslate"><span class="pre">'MinPeakHeight'</span></code> set to <code class="docutils literal notranslate"><span class="pre">minHeight</span></code>, and <code class="docutils literal notranslate"><span class="pre">'MinPeakDistance'</span></code> set to the number of samples in 0.3 s.</p></li>
+<li><p>Return only the peak locations (indices), not the peak values.</p></li>
+<li><p>Why 0.3 s? A heart rate above 200 bpm is not realistic, so two R peaks can never be closer than 60/200 = 0.3 s apart. <code class="docutils literal notranslate"><span class="pre">'MinPeakDistance'</span></code> is measured in samples, not seconds, so convert with the sampling rate.</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">computeHeartRate(peakTimes)</span></code></strong></p>
+<ul class="simple">
+<li><p>Compute the R-R intervals (time between consecutive peaks) with <code class="docutils literal notranslate"><span class="pre">diff</span></code>.</p></li>
+<li><p>Convert each interval to beats per minute. Use an element-wise operator (<code class="docutils literal notranslate"><span class="pre">./</span></code>), since you are dividing 60 by every interval.</p></li>
+<li><p>If there are N peak times, the output has N − 1 values.</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">extractBeats(ecg,</span> <span class="pre">locs,</span> <span class="pre">halfWidth)</span></code></strong></p>
+<ul class="simple">
+<li><p>Use logical indexing to keep only the peaks far enough from the ends of the signal: a peak at index <code class="docutils literal notranslate"><span class="pre">p</span></code> is kept only if <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">-</span> <span class="pre">halfWidth</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">+</span> <span class="pre">halfWidth</span> <span class="pre">&lt;=</span> <span class="pre">length(ecg)</span></code>.</p></li>
+<li><p>Preallocate the output with <code class="docutils literal notranslate"><span class="pre">zeros</span></code>: one row per kept peak, <code class="docutils literal notranslate"><span class="pre">2*halfWidth</span> <span class="pre">+</span> <span class="pre">1</span></code> columns.</p></li>
+<li><p>Use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop to copy each window <code class="docutils literal notranslate"><span class="pre">ecg(p</span> <span class="pre">-</span> <span class="pre">halfWidth</span> <span class="pre">:</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">halfWidth)</span></code> into its row. (<code class="docutils literal notranslate"><span class="pre">ecg</span></code> is a column vector, so transpose the window to fit a row.)</p></li>
+</ul>
+</section>
+<section id="required-test-section">
+<h3>Required Test Section<a class="headerlink" href="#required-test-section" title="Link to this heading">#</a></h3>
+<p>Your script must include a section named <code class="docutils literal notranslate"><span class="pre">%%</span> <span class="pre">Function</span> <span class="pre">tests</span></code> that runs these two checks and prints PASS or FAIL for each with <code class="docutils literal notranslate"><span class="pre">if</span></code>/<code class="docutils literal notranslate"><span class="pre">else</span></code> and <code class="docutils literal notranslate"><span class="pre">isequal</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Test</p></th>
+<th class="head text-center"><p>Expected result</p></th>
+<th class="head text-center"><p>Why it’s a good test</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">computeHeartRate([0</span> <span class="pre">0.5</span> <span class="pre">1.5])</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">[120</span> <span class="pre">60]</span></code></p></td>
+<td class="text-center"><p>Intervals of 0.5 s and 1 s are easy to check by hand</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">extractBeats((1:20)',</span> <span class="pre">[5</span> <span class="pre">10</span> <span class="pre">19],</span> <span class="pre">2)</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">[3</span> <span class="pre">4</span> <span class="pre">5</span> <span class="pre">6</span> <span class="pre">7;</span> <span class="pre">8</span> <span class="pre">9</span> <span class="pre">10</span> <span class="pre">11</span> <span class="pre">12]</span></code></p></td>
+<td class="text-center"><p>The peak at 19 is too close to the end and must be dropped</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="the-project-8-steps">
+<h2>The Project: 8 Steps<a class="headerlink" href="#the-project-8-steps" title="Link to this heading">#</a></h2>
+<p>Start each step with a section break named after it, e.g. <code class="docutils literal notranslate"><span class="pre">%%</span> <span class="pre">Step</span> <span class="pre">1:</span> <span class="pre">Load</span> <span class="pre">data</span></code>. Then you can run one section at a time with Run Section, just like a Colab cell.</p>
+<p>Every figure must have a title, axis labels with units, a legend when it shows more than one data series, and <code class="docutils literal notranslate"><span class="pre">grid</span> <span class="pre">on</span></code>. Save every figure as a PNG with <code class="docutils literal notranslate"><span class="pre">saveas</span></code> and a descriptive filename (e.g. <code class="docutils literal notranslate"><span class="pre">resting_10s.png</span></code>, not <code class="docutils literal notranslate"><span class="pre">figure1.png</span></code>).</p>
+<section id="step-1-load-the-data">
+<h3>Step 1: Load the Data<a class="headerlink" href="#step-1-load-the-data" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">loadECG</span></code> three times to get <code class="docutils literal notranslate"><span class="pre">restTime</span></code>/<code class="docutils literal notranslate"><span class="pre">restECG</span></code>, <code class="docutils literal notranslate"><span class="pre">exerTime</span></code>/<code class="docutils literal notranslate"><span class="pre">exerECG</span></code>, and <code class="docutils literal notranslate"><span class="pre">breathTime</span></code>/<code class="docutils literal notranslate"><span class="pre">breathECG</span></code>.</p></li>
+<li><p>Compute the sampling rate <code class="docutils literal notranslate"><span class="pre">fs</span></code> (samples per second) from the time vector: one divided by the time between two consecutive samples. All three files use the same rate.</p></li>
+<li><p>Print <code class="docutils literal notranslate"><span class="pre">fs</span></code> and the length of each recording in seconds with <code class="docutils literal notranslate"><span class="pre">fprintf</span></code>.</p></li>
+</ul>
+</section>
+<section id="step-2-plot-the-raw-signals">
+<h3>Step 2: Plot the Raw Signals<a class="headerlink" href="#step-2-plot-the-raw-signals" title="Link to this heading">#</a></h3>
+<p>Always look at your data before you analyze it. It tells you whether the quality is good enough, and which features you can use.</p>
+<ul class="simple">
+<li><p>Plot 10 seconds of the resting ECG where the baseline is steady. Format it so it would still be readable shrunk down in a report:</p>
+<ul>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">xlim</span></code> and <code class="docutils literal notranslate"><span class="pre">ylim</span></code> so the waveform shape is easy to see.</p></li>
+<li><p>Draw a thick line with <code class="docutils literal notranslate"><span class="pre">'LineWidth',</span> <span class="pre">2</span></code> in <code class="docutils literal notranslate"><span class="pre">plot</span></code>.</p></li>
+<li><p>Set the font size with <code class="docutils literal notranslate"><span class="pre">set(gca,</span> <span class="pre">'FontSize',</span> <span class="pre">16)</span></code>.</p></li>
+<li><p>Save it as <code class="docutils literal notranslate"><span class="pre">resting_10s.png</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Make one figure with a 3 × 1 subplot showing 60 seconds of each condition. Use the same y-limits on all three subplots so they can be compared. Save it as <code class="docutils literal notranslate"><span class="pre">all_conditions_60s.png</span></code>.</p></li>
+</ul>
+<p>What to notice: each cardiac cycle has the same pattern, and the sharp QRS spike is easy to pick out. Heart rate is clearly faster after exercise.</p>
+</section>
+<section id="step-3-try-findpeaks-with-default-settings">
+<h3>Step 3: Try findpeaks with Default Settings<a class="headerlink" href="#step-3-try-findpeaks-with-default-settings" title="Link to this heading">#</a></h3>
+<p>Read the documentation for <code class="docutils literal notranslate"><span class="pre">findpeaks</span></code> (<code class="docutils literal notranslate"><span class="pre">doc</span> <span class="pre">findpeaks</span></code>). With no extra parameters, it marks every local maximum.</p>
+<ul class="simple">
+<li><p>Take a short window of the resting data (enough to see 3–4 heartbeats). Make a figure with two subplots: the raw ECG on top, and the same window with every default peak marked (red circles) on the bottom.</p></li>
+<li><p>Do the same for the exercise data.</p></li>
+<li><p>Look at your plots. The default settings mark the P and T waves too (oops!). Choose a value for <code class="docutils literal notranslate"><span class="pre">minHeight</span></code> that is below the top of every R peak but above every T wave. Write a comment in your script explaining your choice.</p></li>
+<li><p>Save both figures (<code class="docutils literal notranslate"><span class="pre">default_peaks_resting.png</span></code>, <code class="docutils literal notranslate"><span class="pre">default_peaks_exercise.png</span></code>).</p></li>
+</ul>
+</section>
+<section id="step-4-detect-only-the-r-peaks">
+<h3>Step 4: Detect Only the R Peaks<a class="headerlink" href="#step-4-detect-only-the-r-peaks" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">detectRPeaks</span></code> for all three conditions with your <code class="docutils literal notranslate"><span class="pre">minHeight</span></code>, giving <code class="docutils literal notranslate"><span class="pre">restLocs</span></code>, <code class="docutils literal notranslate"><span class="pre">exerLocs</span></code>, and <code class="docutils literal notranslate"><span class="pre">breathLocs</span></code>.</p></li>
+<li><p>Redo the two figures from Step 3, now marking only the R peaks. Save them as <code class="docutils literal notranslate"><span class="pre">rpeaks_resting.png</span></code> and <code class="docutils literal notranslate"><span class="pre">rpeaks_exercise.png</span></code>.</p></li>
+<li><p>If your figure shows any T waves still marked, adjust <code class="docutils literal notranslate"><span class="pre">minHeight</span></code> and update your comment.</p></li>
+</ul>
+</section>
+<section id="step-5-overlay-every-heartbeat">
+<h3>Step 5: Overlay Every Heartbeat<a class="headerlink" href="#step-5-overlay-every-heartbeat" title="Link to this heading">#</a></h3>
+<p>Now you will see how regular the heartbeat is by drawing every beat on the same axes, lined up on its R peak. The R peak is the trigger: the moment we use to line up each copy of the signal, just as an oscilloscope does.</p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">extractBeats</span></code> for each condition with <code class="docutils literal notranslate"><span class="pre">halfWidth</span></code> equal to the number of samples in 0.4 s.</p></li>
+<li><p>Make a time vector for one beat, running from −0.4 s to +0.4 s with <code class="docutils literal notranslate"><span class="pre">2*halfWidth</span> <span class="pre">+</span> <span class="pre">1</span></code> points (<code class="docutils literal notranslate"><span class="pre">linspace</span></code> works well). Time 0 is the R peak.</p></li>
+<li><p>Plot all the beats at once with thin, semi-transparent lines. A fourth color value sets transparency: <code class="docutils literal notranslate"><span class="pre">[0</span> <span class="pre">0</span> <span class="pre">1</span> <span class="pre">0.1]</span></code> is blue at 10% opacity.</p></li>
+</ul>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">plot</span><span class="p">(</span><span class="n">beatTime</span><span class="p">,</span><span class="w"> </span><span class="n">restBeats</span><span class="o">'</span><span class="p">,</span><span class="w"> </span><span class="s">'Color'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mf">0.1</span><span class="p">],</span><span class="w"> </span><span class="s">'LineWidth'</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The transpose (<code class="docutils literal notranslate"><span class="pre">'</span></code>) matters: <code class="docutils literal notranslate"><span class="pre">plot</span></code> draws one line per column, and each beat is a row of <code class="docutils literal notranslate"><span class="pre">restBeats</span></code>.</p>
+<ul class="simple">
+<li><p>Put all three conditions in one 3 × 1 subplot figure with the same axis limits. Save it as <code class="docutils literal notranslate"><span class="pre">beat_overlay.png</span></code>.</p></li>
+</ul>
+<p>How to read it: where the lines stack tightly, the beats are consistent; where they blur, they vary. Expect irregularity to increase from resting, to box breathing, to exercise.</p>
+</section>
+<section id="step-6-heart-rate-histograms-and-box-chart">
+<h3>Step 6: Heart Rate Histograms and Box Chart<a class="headerlink" href="#step-6-heart-rate-histograms-and-box-chart" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Choose a 60-second window with a steady baseline. Store its start and end times in variables <code class="docutils literal notranslate"><span class="pre">windowStart</span></code> and <code class="docutils literal notranslate"><span class="pre">windowEnd</span></code>.</p></li>
+<li><p>For each condition, get the peak times (<code class="docutils literal notranslate"><span class="pre">restTime(restLocs)</span></code>, and so on). Use logical indexing to keep only the peak times inside your window.</p></li>
+<li><p>Compute the R-R intervals for the resting data two ways, and use <code class="docutils literal notranslate"><span class="pre">isequal</span></code> to check that they match:</p>
+<ul>
+<li><p>By hand, by subtracting shifted vectors: <code class="docutils literal notranslate"><span class="pre">peakTimes(2:end)</span> <span class="pre">-</span> <span class="pre">peakTimes(1:end-1)</span></code>.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">diff</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">computeHeartRate</span></code> for each condition, giving <code class="docutils literal notranslate"><span class="pre">restBpm</span></code>, <code class="docutils literal notranslate"><span class="pre">exerBpm</span></code>, and <code class="docutils literal notranslate"><span class="pre">breathBpm</span></code>.</p></li>
+<li><p>Plot a histogram of the heart rates for each condition (one 3 × 1 subplot figure). Save as <code class="docutils literal notranslate"><span class="pre">hr_histograms.png</span></code>.</p></li>
+<li><p>Make one box chart comparing all three conditions. <code class="docutils literal notranslate"><span class="pre">boxchart(group,</span> <span class="pre">combinedData)</span></code> needs two column vectors of the same length:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">combinedData</span></code> stacks the three heart-rate vectors: <code class="docutils literal notranslate"><span class="pre">[restBpm;</span> <span class="pre">exerBpm;</span> <span class="pre">breathBpm]</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">group</span></code> labels each value 1, 2, or 3 by condition. Build it with <code class="docutils literal notranslate"><span class="pre">ones</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">2*ones(size(exerBpm))</span></code>.</p></li>
+<li><p>Label the groups with <code class="docutils literal notranslate"><span class="pre">xticks([1</span> <span class="pre">2</span> <span class="pre">3])</span></code> and <code class="docutils literal notranslate"><span class="pre">xticklabels({'Resting',</span> <span class="pre">'Exercise',</span> <span class="pre">'Box</span> <span class="pre">breathing'})</span></code>.</p></li>
+<li><p>Save as <code class="docutils literal notranslate"><span class="pre">hr_boxchart.png</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="step-7-save-your-results">
+<h3>Step 7: Save Your Results<a class="headerlink" href="#step-7-save-your-results" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Save the three heart-rate vectors in a MAT file: <code class="docutils literal notranslate"><span class="pre">save('ecg_results.mat',</span> <span class="pre">'restBpm',</span> <span class="pre">'exerBpm',</span> <span class="pre">'breathBpm')</span></code>.</p></li>
+<li><p>Write a summary CSV called <code class="docutils literal notranslate"><span class="pre">heart_rate_summary.csv</span></code> with one row per condition and three columns: <code class="docutils literal notranslate"><span class="pre">Condition</span></code>, <code class="docutils literal notranslate"><span class="pre">MeanBPM</span></code>, <code class="docutils literal notranslate"><span class="pre">StdBPM</span></code>. Build a table and write it with <code class="docutils literal notranslate"><span class="pre">writetable</span></code>:</p></li>
+</ul>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">conditionNames</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">'Resting'</span><span class="p">;</span><span class="w"> </span><span class="s">'Exercise'</span><span class="p">;</span><span class="w"> </span><span class="s">'Box breathing'</span><span class="p">};</span>
+<span class="n">summaryTable</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">table</span><span class="p">(</span><span class="n">conditionNames</span><span class="p">,</span><span class="w"> </span><span class="n">meanBpm</span><span class="p">,</span><span class="w"> </span><span class="n">stdBpm</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="s">'VariableNames'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">'Condition'</span><span class="p">,</span><span class="w"> </span><span class="s">'MeanBPM'</span><span class="p">,</span><span class="w"> </span><span class="s">'StdBPM'</span><span class="p">});</span>
+<span class="nb">writetable</span><span class="p">(</span><span class="n">summaryTable</span><span class="p">,</span><span class="w"> </span><span class="s">'heart_rate_summary.csv'</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">meanBpm</span></code> and <code class="docutils literal notranslate"><span class="pre">stdBpm</span></code> must be 3 × 1 column vectors that you compute.)</p>
+</section>
+<section id="step-8-two-sample-t-tests">
+<h3>Step 8: Two-Sample T-Tests<a class="headerlink" href="#step-8-two-sample-t-tests" title="Link to this heading">#</a></h3>
+<p>A two-sample t-test asks one question: is there enough evidence that two data sets really differ? <code class="docutils literal notranslate"><span class="pre">ttest2</span></code> returns <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">1</span></code> if there is (“reject the null hypothesis”) and <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">0</span></code> if there is not (“cannot reject the null hypothesis”). Note that <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">0</span></code> does not prove the data sets are the same; it only means we cannot claim they are different.</p>
+<p>Run two tests, and for each one use <code class="docutils literal notranslate"><span class="pre">if</span></code>/<code class="docutils literal notranslate"><span class="pre">else</span></code> to print a sentence stating the result in plain words:</p>
+<ol class="arabic simple">
+<li><p>Resting heart rate vs. exercise heart rate. (You should expect <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">1</span></code>.)</p></li>
+<li><p>The first 30 seconds vs. the last 30 seconds of your resting window. (Use logical indexing on the peak times to split them.)</p></li>
+</ol>
+</section>
+<section id="bonus-5-points-how-fast-are-the-r-and-t-waves">
+<h3>Bonus (+5 points): How Fast Are the R and T Waves?<a class="headerlink" href="#bonus-5-points-how-fast-are-the-r-and-t-waves" title="Link to this heading">#</a></h3>
+<p>The R wave rises much faster than the T wave. Measure it for the resting data:</p>
+<ul class="simple">
+<li><p>For each R peak, find its T peak: the largest ECG value between 0.1 s and 0.4 s after that R peak.</p></li>
+<li><p>For each R peak and each T peak, compute the speed as the largest absolute change in voltage between consecutive samples, within 10 samples on either side of the peak, divided by the time between samples. Units: mV/s.</p></li>
+<li><p>Plot both sets of speeds on one histogram with a legend. Save as <code class="docutils literal notranslate"><span class="pre">bonus_wave_speed.png</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="submission-and-grading">
+<h2>Submission and Grading<a class="headerlink" href="#submission-and-grading" title="Link to this heading">#</a></h2>
+<p>One group member submits on Blackboard for the whole group. Submit exactly two files:</p>
+<ol class="arabic simple">
+<li><p>One <code class="docutils literal notranslate"><span class="pre">.m</span></code> script containing all eight steps, the test section, and the four local functions at the end. Do not submit separate scripts or separate function files.</p></li>
+<li><p>One PDF containing every figure your script saves, each with a caption naming its step (e.g. “Step 5: Overlay of all heartbeats, by condition”).</p></li>
+</ol>
+<p>Your script must:</p>
+<ul class="simple">
+<li><p>Run from top to bottom without errors when <code class="docutils literal notranslate"><span class="pre">Resting.mat</span></code>, <code class="docutils literal notranslate"><span class="pre">Exercise.mat</span></code>, and <code class="docutils literal notranslate"><span class="pre">BoxBreathing.mat</span></code> are in the same folder as the script. Graders will run it.</p></li>
+<li><p>Begin with a header comment block listing your group number, every member’s name and role, the date, the script’s inputs (the three data files), and its outputs (the saved PNG, MAT, and CSV files).</p></li>
+<li><p>Use a <code class="docutils literal notranslate"><span class="pre">%%</span></code> section break for every step, the test section, and the local functions.</p></li>
+</ul>
+<p>No written answers are required.</p>
+<section id="grading-checklist-100-points">
+<h3>Grading Checklist (100 points)<a class="headerlink" href="#grading-checklist-100-points" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Area</p></th>
+<th class="head text-center"><p>Points</p></th>
+<th class="head"><p>Full credit means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Script runs</p></td>
+<td class="text-center"><p>10</p></td>
+<td><p>Runs top to bottom with no errors and creates every required file</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Required functions</p></td>
+<td class="text-center"><p>24</p></td>
+<td><p>6 each: exact name and signature; help comment block; correct output; no plotting, printing, or global variables</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Function tests</p></td>
+<td class="text-center"><p>6</p></td>
+<td><p>Both tests run and print PASS</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Steps 1–2: Load and plot</p></td>
+<td class="text-center"><p>10</p></td>
+<td><p>Data loaded with <code class="docutils literal notranslate"><span class="pre">loadECG</span></code>; <code class="docutils literal notranslate"><span class="pre">fs</span></code> printed; both figures formatted as specified</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Steps 3–4: Peak detection</p></td>
+<td class="text-center"><p>12</p></td>
+<td><p>Default and R-only peak figures for resting and exercise; <code class="docutils literal notranslate"><span class="pre">minHeight</span></code> choice explained in a comment</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Step 5: Beat overlay</p></td>
+<td class="text-center"><p>10</p></td>
+<td><p>Uses <code class="docutils literal notranslate"><span class="pre">extractBeats</span></code>; transparent lines; three conditions with matching axes</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Step 6: Heart rate</p></td>
+<td class="text-center"><p>14</p></td>
+<td><p>Logical-index window; R-R intervals by hand and with <code class="docutils literal notranslate"><span class="pre">diff</span></code>, checked with <code class="docutils literal notranslate"><span class="pre">isequal</span></code>; histograms; box chart with labeled groups</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Step 7: Saved results</p></td>
+<td class="text-center"><p>6</p></td>
+<td><p>MAT file and CSV file with the specified names and contents</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Step 8: t-tests</p></td>
+<td class="text-center"><p>8</p></td>
+<td><p>Both tests run; results printed as plain-language sentences using <code class="docutils literal notranslate"><span class="pre">if</span></code>/<code class="docutils literal notranslate"><span class="pre">else</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Bonus</p></td>
+<td class="text-center"><p>+5</p></td>
+<td><p>R and T wave speed histogram</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Course style rules apply, with the usual deductions: no <code class="docutils literal notranslate"><span class="pre">break</span></code>, no <code class="docutils literal notranslate"><span class="pre">continue</span></code>, no global variables, no <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">true</span></code>. Every figure needs a title, axis labels with units, and a legend where there is more than one data series.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="team-roles">
+<h2>Team Roles<a class="headerlink" href="#team-roles" title="Link to this heading">#</a></h2>
+<p>Each member owns specific functions and steps. These are the same roles you used in the Python collaborative project. Your group may trade tasks, but list who did what in your header comment. Everyone must understand every line of the final script: Exam 3 can ask you to read, trace, or write code like this on paper.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Functions owned</p></th>
+<th class="head"><p>Steps owned</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Function Owner 1 (Data)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">loadECG</span></code>, <code class="docutils literal notranslate"><span class="pre">computeHeartRate</span></code></p></td>
+<td><p>Steps 1, 2, and 7</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Function Owner 2 (Signal)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">detectRPeaks</span></code>, <code class="docutils literal notranslate"><span class="pre">extractBeats</span></code></p></td>
+<td><p>Steps 3, 4, and 5</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Integrator and Tester</strong></p></td>
+<td><p>None (writes the stubs)</p></td>
+<td><p>Script skeleton, <code class="docutils literal notranslate"><span class="pre">%%</span> <span class="pre">Function</span> <span class="pre">tests</span></code>, Steps 6 and 8, final merge</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="suggested-workflow">
+<h3>Suggested Workflow<a class="headerlink" href="#suggested-workflow" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Day 1, together</strong>: read this document and the four function signatures. The Integrator creates the script with every <code class="docutils literal notranslate"><span class="pre">%%</span></code> section break and a stub of each function: correct name, inputs, and outputs, returning placeholder values (for example, <code class="docutils literal notranslate"><span class="pre">locs</span> <span class="pre">=</span> <span class="pre">[];</span></code>). The script should run, even though it doesn’t do anything useful yet.</p></li>
+<li><p><strong>Work in parallel</strong>: each Function Owner replaces their stubs with real code and tests each function in the Command Window before moving on. The Integrator writes the test section and the Step 6 and 8 code, which call the functions by their agreed signatures.</p></li>
+<li><p><strong>Integrate</strong>: paste everyone’s code into the one shared script and run it top to bottom. Fix errors together.</p></li>
+<li><p><strong>Review</strong>: each member reads a section they did not write and checks it against the grading checklist.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./class"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../gpps/Class26_GPP_Solutions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Class 26 GPP Solutions: User Functions and Modular Programming in MATLAB</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../appendix/Syllabus.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Course Syllabus</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-start">Before You Start</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-two-toolboxes">1. Install Two Toolboxes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-data">2. Download the Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learn-matlab-s-for-and-if-syntax">3. Learn MATLAB’s <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">if</span></code> Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#know-where-local-functions-go">4. Know Where Local Functions Go</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-functions">Required Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-for-every-function">Rules for Every Function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-each-function-must-do">What Each Function Must Do</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-test-section">Required Test Section</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-project-8-steps">The Project: 8 Steps</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-load-the-data">Step 1: Load the Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-plot-the-raw-signals">Step 2: Plot the Raw Signals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-try-findpeaks-with-default-settings">Step 3: Try findpeaks with Default Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-detect-only-the-r-peaks">Step 4: Detect Only the R Peaks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-overlay-every-heartbeat">Step 5: Overlay Every Heartbeat</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-heart-rate-histograms-and-box-chart">Step 6: Heart Rate Histograms and Box Chart</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-save-your-results">Step 7: Save Your Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-8-two-sample-t-tests">Step 8: Two-Sample T-Tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bonus-5-points-how-fast-are-the-r-and-t-waves">Bonus (+5 points): How Fast Are the R and T Waves?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submission-and-grading">Submission and Grading</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grading-checklist-100-points">Grading Checklist (100 points)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#team-roles">Team Roles</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-workflow">Suggested Workflow</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Stormy Attaway, Brian DePasquale, Christine Mulvey, Kenn Sebesta
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
